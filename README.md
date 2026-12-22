@@ -182,3 +182,16 @@ classification threshold analysis, and dimensionality reduction.
 
 All five Level 1 projects and their bonus experiments
 have been completed.
+
+## Industry-Level Projects
+
+### Industrial Predictive Maintenance
+
+[View Project](./Projects/Industry_02_Predictive_Maintenance)
+
+- Physics-inspired feature engineering
+- Multiple Random Forest classifiers
+- Cost-sensitive classification threshold optimization
+- Optimized test F1-score: 84.55%
+- Sensor correlation analysis
+- Serialized models ready for API integration
