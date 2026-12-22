@@ -141,3 +141,20 @@ Future improvements include:
 Youssef Hossam Eldein Shafey Zaki
 
 Elevvo Machine Learning Internship
+
+## Bonus Experiments
+
+### Principal Component Analysis (PCA)
+
+| Experiment | Dimensions | Accuracy | Macro F1 | Training Time (s) |
+|---|---:|---:|---:|---:|
+| Full Features | 561 | 92.57% | 92.41% | 1.1467 |
+| PCA 95% | 67 | 91.14% | 90.88% | 0.8480 |
+| PCA 50 | 50 | 90.19% | 89.91% | 0.6137 |
+
+PCA 95% reduced dimensionality by approximately 88.06%.
+
+The experiment preserved the original subject-separated
+train/test split and fitted PCA only on training data.
+
+Training times are hardware-dependent.

@@ -80,3 +80,27 @@ Elevvo Machine Learning Internship
 
 ## Dataset Source
 https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
+
+## Bonus Experiments
+
+### Polynomial Regression
+
+| Degree | MAE | RMSE | R2 |
+|---:|---:|---:|---:|
+| 1 | 2.4476 | 3.2948 | 0.2320 |
+| 2 | 2.4448 | 3.2932 | 0.2328 |
+| 3 | 2.4445 | 3.2930 | 0.2328 |
+
+Polynomial regression provided only marginal improvement.
+
+### Feature Combination Experiments
+
+The four-feature model excluding Sleep_Hours achieved
+the best observed test results:
+
+- MAE: 1.2732
+- RMSE: 2.2515
+- R2: 0.6414
+
+Further cross-validation is recommended to confirm
+the stability of these findings.

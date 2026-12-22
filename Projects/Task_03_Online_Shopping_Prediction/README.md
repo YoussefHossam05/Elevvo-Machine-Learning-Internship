@@ -114,3 +114,30 @@ and Jupyter Notebook.
 Youssef Hossam Eldein Shafey Zaki
 
 Elevvo Machine Learning Internship
+
+## Bonus Experiments
+
+### Classification Threshold Tuning
+
+Threshold selection was performed on a separate
+validation set.
+
+| Threshold | Test Precision | Test Recall | Test F1 |
+|---:|---:|---:|---:|
+| 0.4 | 0.2260 | 0.8141 | 0.3538 |
+| 0.5 | 0.2638 | 0.6492 | 0.3752 |
+
+Threshold 0.5 achieved the highest validation F1-score.
+
+### Error Analysis
+
+| Visitor Type | Error Rate |
+|---|---:|
+| New Visitor | 65.41% |
+| Returning Visitor | 28.41% |
+| Other | 17.65% |
+
+The Other category contained only 17 sessions.
+
+Results highlight the trade-off between missed
+purchasing opportunities and unnecessary follow-ups.

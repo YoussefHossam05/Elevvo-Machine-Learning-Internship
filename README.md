@@ -155,3 +155,16 @@ practical machine learning skills through project-based
 training.
 
 Dataset credits belong to their respective original providers.
+
+## Completed Bonus Experiments
+
+| Project | Additional Experiments | Status |
+|---|---|---|
+| Student Score Prediction | Polynomial Regression, Feature Combinations | Completed |
+| Customer Segmentation | DBSCAN, Cluster Spending Analysis | Completed |
+| Online Shopping Prediction | Threshold Tuning, Error Analysis | Completed |
+| Human Activity Recognition | PCA, Performance and Training Time Comparison | Completed |
+
+These experiments extend the original projects through
+additional model comparisons, feature engineering,
+classification threshold analysis, and dimensionality reduction.

@@ -87,3 +87,25 @@ and Jupyter Notebook.
 Youssef Hossam Eldein Shafey Zaki
 
 Elevvo Machine Learning Internship
+
+## Bonus Experiments
+
+### DBSCAN Clustering
+
+| Metric | K-Means | DBSCAN |
+|---|---:|---:|
+| Clusters | 5 | 6 |
+| Noise Points | 0 | 23 |
+| Silhouette Score | 0.5547 | 0.5577 |
+
+DBSCAN parameters:
+
+- EPS: 0.35
+- Min Samples: 5
+- Noise Percentage: 11.5%
+
+DBSCAN silhouette was calculated on non-noise points,
+so the scores are not directly comparable.
+
+K-Means provides comprehensive customer segmentation,
+while DBSCAN helps identify irregular customer patterns.
