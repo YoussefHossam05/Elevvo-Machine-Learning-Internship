@@ -40,3 +40,6 @@ Thumbs.db
 /Projects/**/*.csv
 /Projects/Task_04_Human_Activity_Recognition/UCI HAR Dataset/
 /Projects/Task_04_Human_Activity_Recognition/UCI HAR Dataset.names
+
+# Excel datasets
+/Projects/**/*.xlsx

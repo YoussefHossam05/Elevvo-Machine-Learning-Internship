@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains four machine learning projects
+This repository contains five machine learning projects
 completed during the Elevvo Machine Learning Internship.
 
 The projects demonstrate practical experience in supervised
@@ -168,3 +168,17 @@ Dataset credits belong to their respective original providers.
 These experiments extend the original projects through
 additional model comparisons, feature engineering,
 classification threshold analysis, and dimensionality reduction.
+
+
+## Task 05 - Market Basket Analysis
+
+[View Project](./Projects/Task_05_Market_Basket_Analysis)
+
+- Algorithm: Apriori and Association Rule Mining
+- Transactions analyzed: 19,776
+- Unique product descriptions: 4,009
+- Maximum observed lift: 18.23
+- Bonus: Cross-country comparison between UK and Germany
+
+All five Level 1 projects and their bonus experiments
+have been completed.
