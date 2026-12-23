@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Maintenance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #f8fafc;
+        }
+
+        .panel {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-family: monospace;
+            margin-top: 16px;
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #94a3b8;
+        }
+
+        .normal {
+            color: #4ade80;
+        }
+
+        .alert {
+            color: #f87171;
+        }
+
+        .disabled {
+            color: #94a3b8;
+        }
+
+        .error {
+            color: #f87171;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>Industrial Predictive Maintenance</h1>
+        <p>Machine failure detection using Random Forest models.</p>
+
+        <section class="panel">
+            <h2>Machine Sensor Data</h2>
+
+            <label for="fileInput">Upload a JSON file</label>
+
+            <input type="file" id="fileInput" accept=".json,application/json">
+
+            <textarea id="machineData" aria-label="Machine sensor JSON">{
+  "product_type": "M",
+  "air_temperature": 298.1,
+  "process_temperature": 308.6,
+  "rotational_speed": 1551,
+  "torque": 42.8,
+  "tool_wear": 0
+}</textarea>
+
+            <button id="predictButton" onclick="predict()">
+                Analyze Machine
+            </button>
+
+            <p id="status" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Prediction Results</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Failure Type</th>
+                        <th>Model Score</th>
+                        <th>Threshold</th>
+                        <th>Prediction</th>
+                    </tr>
+                </thead>
+                <tbody id="results"></tbody>
+            </table>
+
+            <p>Learning prototype — not a certified industrial safety system.</p>
+        </section>
+    </main>
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const machineData = document.getElementById("machineData");
+        const status = document.getElementById("status");
+        const results = document.getElementById("results");
+        const button = document.getElementById("predictButton");
+
+        fileInput.addEventListener("change", async () => {
+            if (fileInput.files.length > 0) {
+                machineData.value = await fileInput.files[0].text();
+            }
+        });
+
+        async function predict() {
+            results.replaceChildren();
+            status.className = "";
+            status.textContent = "Analyzing...";
+            button.disabled = true;
+
+            try {
+                const data = JSON.parse(machineData.value);
+
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const output = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(output.detail));
+                }
+
+                for (const [target, item] of Object.entries(output.predictions)) {
+                    const row = results.insertRow();
+
+                    row.insertCell().textContent = target;
+
+                    row.insertCell().textContent =
+                        (item.probability * 100).toFixed(2) + "%";
+
+                    row.insertCell().textContent =
+                        item.threshold ?? "N/A";
+
+                    const predictionCell = row.insertCell();
+
+                    if (!item.alert_enabled) {
+                        predictionCell.textContent = "Disabled";
+                        predictionCell.className = "disabled";
+                    } else if (item.prediction === 1) {
+                        predictionCell.textContent = "Failure Alert";
+                        predictionCell.className = "alert";
+                    } else {
+                        predictionCell.textContent = "No Alert";
+                        predictionCell.className = "normal";
+                    }
+                }
+
+                status.textContent = "Analysis completed successfully.";
+
+            } catch (error) {
+                status.className = "error";
+                status.textContent = "Error: " + error.message;
+
+            } finally {
+                button.disabled = false;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

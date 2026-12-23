@@ -1,0 +1,8 @@
+{
+    "product_type": "L",
+    "air_temperature": 300.0,
+    "process_temperature": 310.0,
+    "rotational_speed": 1400,
+    "torque": 65.0,
+    "tool_wear": 220
+}

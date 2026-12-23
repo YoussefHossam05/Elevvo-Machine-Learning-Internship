@@ -1,0 +1,28 @@
+name: MLOps Continuous Integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: |
+          docker build -t predictive-maintenance-api:1.0.0 \
+            -f Projects/Industry_03_MLOps_Pipeline/Dockerfile .
+
+      - name: Run automated tests
+        run: |
+          docker run --rm \
+            predictive-maintenance-api:1.0.0 \
+            python -m pytest -v 
